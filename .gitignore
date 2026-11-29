@@ -1,5 +1,32 @@
-﻿
-*.zip
+﻿# Environment & Secrets
+.env
+.env.*
+
+# Python / Django
+myenv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.sqlite3
+db.sqlite3
+media/
+staticfiles/
+*.log
+
+# Flutter / Dart
+.dart_tool/
+.packages
 **/build/
 **/.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+
+# IDE & OS
+.vscode/
 **/.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.zip
