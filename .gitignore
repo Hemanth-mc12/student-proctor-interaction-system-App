@@ -1,32 +1,5 @@
-﻿# Environment variables
-.env
-.env.*
-
-# Python
-__pycache__/
-*.py[cod]
-*.class
-
-# Virtual environments
-myenv/
-venv/
-env/
-
-# SQLite database
-db.sqlite3
-*.sqlite3
-
-# Django generated files
-media/
-staticfiles/
-
-# IDE
-.vscode/
-.idea/
-
-# Operating system
-.DS_Store
-Thumbs.db
-
-# Logs
-*.log
+﻿
+*.zip
+**/build/
+**/.dart_tool/
+**/.vscode/

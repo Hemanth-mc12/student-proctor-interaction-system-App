@@ -1,0 +1,72 @@
+from django.urls import path
+
+from .views import (
+    SubjectListCreateView,
+    AttendanceSessionView,
+    BulkAttendanceView,
+    StudentAttendanceSummaryView,
+    AttendanceDetailView,
+    SubjectStudentsView,
+    OpenGeoSessionView,
+    ActiveGeoSessionsView,
+    StudentGeoCheckInView,
+    SessionRecordsView,
+)
+
+urlpatterns = [
+    path(
+        'subjects/',
+        SubjectListCreateView.as_view(),
+        name='subjects'
+    ),
+    path(
+        'subjects/<int:subject_id>/students/',
+        SubjectStudentsView.as_view(),
+        name='subject-students'
+    ),
+    path(
+        'subjects/<int:subject_id>/sessions/',
+        AttendanceSessionView.as_view(),
+        name='sessions'
+    ),
+    path(
+        'subjects/<int:subject_id>/session-records/',
+        SessionRecordsView.as_view(),
+        name='session-records'
+    ),
+    path(
+        'subjects/<int:subject_id>/geo-session/',
+        OpenGeoSessionView.as_view(),
+        name='open-geo-session'
+    ),
+    path(
+        'geo/active/',
+        ActiveGeoSessionsView.as_view(),
+        name='active-geo-sessions'
+    ),
+    path(
+        'geo/checkin/',
+        StudentGeoCheckInView.as_view(),
+        name='student-geo-checkin'
+    ),
+    path(
+        'bulk/',
+        BulkAttendanceView.as_view(),
+        name='bulk-attendance'
+    ),
+    path(
+        'summary/',
+        StudentAttendanceSummaryView.as_view(),
+        name='my-summary'
+    ),
+    path(
+        '<int:student_id>/summary/',
+        StudentAttendanceSummaryView.as_view(),
+        name='student-summary'
+    ),
+    path(
+        '<int:student_id>/subject/<int:subject_id>/',
+        AttendanceDetailView.as_view(),
+        name='attendance-detail'
+    ),
+]
