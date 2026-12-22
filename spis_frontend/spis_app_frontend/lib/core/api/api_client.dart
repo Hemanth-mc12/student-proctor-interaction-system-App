@@ -2,15 +2,22 @@
 // Central HTTP client using Dio — handles auth, errors, refresh
 
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 class ApiClient {
-  // Android Emulator
-  static const String baseUrl =
-    'http://127.0.0.1:8000/api/v1';
+  // Live Render backend domain
+  static const String _renderHost =
+      'student-proctor-interaction-system-app.onrender.com';
 
-  static const String wsBase =
-    'ws://127.0.0.1:8000/ws';
+  static const String baseUrl = kReleaseMode
+      ? 'https://$_renderHost/api/v1'
+      : 'http://127.0.0.1:8000/api/v1';
+
+  static const String wsBase = kReleaseMode
+      ? 'wss://$_renderHost/ws'
+      : 'ws://127.0.0.1:8000/ws';
+
   // Singleton instance
   static final ApiClient _instance = ApiClient._internal();
 
@@ -25,8 +32,8 @@ class ApiClient {
     dio = Dio(
       BaseOptions(
         baseUrl: baseUrl,
-        connectTimeout: const Duration(seconds: 15),
-        receiveTimeout: const Duration(seconds: 30),
+        connectTimeout: const Duration(seconds: 60),
+        receiveTimeout: const Duration(seconds: 60),
         headers: {'Content-Type': 'application/json'},
       ),
     );
