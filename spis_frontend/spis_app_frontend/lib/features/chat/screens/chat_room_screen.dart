@@ -10,7 +10,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:timeago/timeago.dart' as timeago;
 import 'package:url_launcher/url_launcher.dart';
 // ignore: avoid_web_libraries_in_flutter, deprecated_member_use
-import 'dart:html' as html;
+import '../../../core/utils/file_downloader.dart';
 
 import '../../../core/api/api_client.dart';
 import '../../../core/providers/auth_provider.dart';
@@ -18,6 +18,7 @@ import '../../../core/providers/chat_provider.dart';
 import '../../../core/models/models.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../shared/widgets/common_widgets.dart';
+
 
 class ChatRoomScreen extends StatefulWidget {
   const ChatRoomScreen({
@@ -242,16 +243,7 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
         );
 
         final bytes = Uint8List.fromList(response.data ?? <int>[]);
-        final blob = html.Blob([bytes]);
-        final blobUrl = html.Url.createObjectUrlFromBlob(blob);
-
-        final anchor = html.AnchorElement(href: blobUrl)
-          ..setAttribute('download', fileName)
-          ..style.display = 'none';
-        html.document.body?.children.add(anchor);
-        anchor.click();
-        anchor.remove();
-        html.Url.revokeObjectUrl(blobUrl);
+        await downloadBytes(bytes, fileName);
 
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(

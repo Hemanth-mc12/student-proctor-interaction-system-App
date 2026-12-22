@@ -6,8 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:open_file/open_file.dart';
 import 'package:dio/dio.dart';
 import 'package:path_provider/path_provider.dart';
-// ignore: avoid_web_libraries_in_flutter, deprecated_member_use
-import 'dart:html' as html;
+import '../../../core/utils/file_downloader.dart';
 
 import '../../../core/api/api_client.dart';
 import '../../../core/models/models.dart';
@@ -165,16 +164,7 @@ class _NotesScreenState extends State<NotesScreen> {
         );
 
         final bytes = Uint8List.fromList(response.data ?? <int>[]);
-        final blob = html.Blob([bytes], 'application/pdf');
-        final blobUrl = html.Url.createObjectUrlFromBlob(blob);
-
-        final anchor = html.AnchorElement(href: blobUrl)
-          ..setAttribute('download', fileName)
-          ..style.display = 'none';
-        html.document.body?.children.add(anchor);
-        anchor.click();
-        anchor.remove();
-        html.Url.revokeObjectUrl(blobUrl);
+        await downloadBytes(bytes, fileName, mimeType: 'application/pdf');
 
         if (!mounted) return;
         messenger.hideCurrentSnackBar();
